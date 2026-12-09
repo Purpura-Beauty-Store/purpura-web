@@ -1,0 +1,22 @@
+services:
+  purpura-dev:
+    image: purpura-web-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: purpura-web-dev
+    user: "${APP_UID}"
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+    - .:/app
+    - /app/node_modules
+    environment:
+      - PORT=${PORT}
+      - CONTAINER_HOST=${CONTAINER_HOST}
+    networks:
+      - purpura-network
+
+networks:
+  purpura-network:
+    external: true

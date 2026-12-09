@@ -1,0 +1,15 @@
+FROM node:26-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+
+USER $APP_UID
+
+EXPOSE $PORT
+
+CMD ["sh", "-c", "npx ng serve --host ${CONTAINER_HOST} --port ${PORT}"]
